@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { placeOf, type Product } from '../data/products';
+interface Props {
+  product: Product;
+  delay?: number;
+  /** The small label over the picture; defaults to the product's family. */
+  tag?: string;
+}
+const { product, delay = 0, tag } = Astro.props;
+const { category, group } = placeOf(product.slug);
+const href = `/produits/${product.slug}/`;
+---
+
+<article class="pcard" data-reveal style={`--d:${delay}s`}>
+  <div data-tilt="10">
+    <a class="pcard__media" href={href} tabindex="-1" aria-hidden="true" data-tilt-target>
+      <span class="pcard__tag">{tag ?? category.title}</span>
+      <img src={product.image} alt="" loading="lazy" decoding="async" />
+    </a>
+  </div>
+  <div class="pcard__body">
+    <div class="pcard__kicker">{group.title ?? category.title}</div>
+    <h3 class="pcard__title"><a href={href}>{product.name}</a></h3>
+    <p class="pcard__text">{product.lead[0]}</p>
+    <a class="link-arrow" href={href}>Découvrir <Icon name="arrow" /></a>
+  </div>
+</article>

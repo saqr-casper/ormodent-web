@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { CRITERIA, DAMON, FACTS, OFFER, ORMCO, PHILOSOPHY, PILLARS, RESEARCH, SIGNATURE, THANKS, TRAINING } from '../data/about';
+const pillarIcons = ['spark', 'learn', 'handshake'] as const;
+---
+
+<Base title="Société" description="Ormodent Maroc, distributeur exclusif de la marque ORMCO au Maroc depuis 1999 : une offre complète de produits orthodontiques, des formations et des séminaires.">
+  <PageHero eyebrow="Qui sommes-nous" crumbs={[{ label: 'Société' }]}>
+    <Fragment slot="title">Distributeur exclusif <span class="serif">ORMCO</span> au Maroc depuis 1999</Fragment>
+    <p class="lead" data-reveal style="--d:.2s">{ORMCO}</p>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container" style="display:grid;gap:clamp(96px,12vw,160px)">
+      <div class="split">
+        <div class="split__media" data-reveal data-parallax><img src="/img/home/About-Ormco-2048x1366-1.jpg" alt="L’équipe Ormodent Maroc" loading="lazy" /></div>
+        <div class="split__text">
+          <p class="eyebrow" data-reveal><span class="num">01</span> Notre offre</p>
+          <h2 class="h2" data-split>Une offre <span class="serif">complète</span></h2>
+          <p class="lead" data-reveal style="margin-top:28px">{OFFER}</p>
+          <p data-reveal>{DAMON}</p>
+          <div class="btn-row" data-reveal style="margin-top:28px">
+            <a class="btn btn--ghost" href="/nos-produits/">En savoir plus sur nos produits <Icon name="arrow" /></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="split split--rev">
+        <div class="split__media" data-reveal data-parallax><img src="/img/events/Attendees2.jpg" alt="Séminaire découverte du Système Damon Ultima, Casablanca" loading="lazy" /></div>
+        <div class="split__text">
+          <p class="eyebrow" data-reveal><span class="num">02</span> Formations et séminaires</p>
+          <h2 class="h2" data-split>Transmettre les <span class="serif">innovations</span></h2>
+          <p data-reveal style="margin-top:28px">{TRAINING}</p>
+          <div class="btn-row" data-reveal style="margin-top:28px">
+            <a class="btn btn--ghost" href="/events/">Nos formations et séminaires <Icon name="arrow" /></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="split__media split__media--porcelain" data-reveal><img src="/img/about/ormco.jpeg" alt="Ormco" loading="lazy" /></div>
+        <div class="split__text">
+          <p class="eyebrow" data-reveal><span class="num">03</span> La philosophie Ormco</p>
+          <h2 class="h2" data-split>Your Practice. <span class="serif">Our Priority.</span></h2>
+          <p data-reveal style="margin-top:28px">{PHILOSOPHY}</p>
+          <p data-reveal>{RESEARCH}</p>
+          <ul class="tags" data-reveal style="margin-top:22px">
+            {CRITERIA.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="facts" style="margin-top:0">
+        {
+          FACTS.map((f, i) => (
+            <div class="fact" data-reveal style={`--d:${i * 0.08}s`}>
+              <div class="fact__value">{f.value}</div>
+              <div class="fact__label">{f.label}</div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">04</span> Merci</p>
+          <h2 class="h2" data-split>Votre partenaire des <span class="serif">solutions orthodontiques</span></h2>
+        </div>
+        <p data-reveal>{THANKS}</p>
+      </div>
+      <div class="pillars">
+        {
+          PILLARS.map((e, i) => (
+            <div class="card" data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="card__num">0{i + 1}</span>
+              <div class="card__icon">
+                <Icon name={pillarIcons[i]} />
+              </div>
+              <h3>{e.title}</h3>
+              <p>{e.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="signature" data-reveal>{SIGNATURE}</p>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import type { Article } from '../data/news';
+import { frDate } from '../data/news';
+interface Props {
+  articles: Article[];
+}
+const { articles } = Astro.props;
+---
+
+<div class="articles">
+  {
+    articles.map((a, i) => (
+      <article class="article-card" data-reveal style={`--d:${(i % 3) * 0.08}s`}>
+        <a class="article-card__media" href={`/${a.slug}/`} tabindex="-1" aria-hidden="true">
+          <img src={a.image} alt="" loading="lazy" />
+        </a>
+        <div class="article-card__body">
+          <small>
+            {frDate(a.date)} · Articles
+          </small>
+          <h2>
+            <a href={`/${a.slug}/`}>{a.title}</a>
+          </h2>
+          {a.text[0] && <p>{a.text[0]}</p>}
+          <a class="link-arrow" href={`/${a.slug}/`}>
+            Lire la suite <Icon name="arrow" />
+          </a>
+        </div>
+      </article>
+    ))
+  }
+</div>

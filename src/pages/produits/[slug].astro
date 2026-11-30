@@ -1,0 +1,146 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import CTA from '../../components/CTA.astro';
+import { PRODUCTS, bySlug, placeOf, type Product } from '../../data/products';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product: p } = Astro.props as { product: Product };
+const { category, group } = placeOf(p.slug);
+// Neighbours in the same family, for « Dans la même famille ».
+const siblings = [...new Set(category.groups.flatMap((g) => g.slugs))].filter((s) => s !== p.slug).map(bySlug).slice(0, 3);
+---
+
+<Base title={p.name} description={p.lead[0].slice(0, 180)} image={p.image}>
+  <PageHero eyebrow={group.title ?? category.title} crumbs={[{ label: 'Produits', href: '/nos-produits/' }, { label: category.title, href: `/nos-produits/#${category.id}` }, { label: p.name }]}>
+    <Fragment slot="title">{p.name}</Fragment>
+  </PageHero>
+
+  <section class="container">
+    <article class="product" style="border-top:0;padding-top:0">
+      <div class="product__media" data-reveal>
+        <div data-tilt="6" style="perspective:1200px">
+          <div class="product__stage" data-tilt-target>
+            <img src={p.image} alt={p.name} />
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="product__kicker" data-reveal>{category.title}{group.title ? ` · ${group.title}` : ''}</div>
+        <div class="product__lead" data-reveal>
+          {p.lead.map((l) => <p>{l}</p>)}
+        </div>
+
+        {
+          p.sections?.map((s) => (
+            <>
+              <h3 class="sub">{s.title}</h3>
+              {s.text?.map((t) => (
+                <p class="muted" data-reveal>
+                  {t}
+                </p>
+              ))}
+              {s.list && (
+                <ul class="checks" data-reveal>
+                  {s.list.map((l) => (
+                    <li>{l}</li>
+                  ))}
+                </ul>
+              )}
+              {s.items && (
+                <div class="features" style="margin-top:18px">
+                  {s.items.map((f, i) => (
+                    <div class="feature" data-reveal style={`--d:${(i % 2) * 0.06}s`}>
+                      <strong>{f.title}</strong>
+                      <span>{f.text}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
+          ))
+        }
+
+        <div class="downloads" data-reveal>
+          {
+            p.pdfs?.map((d) => (
+              <a class="download" href={d.href} target="_blank" rel="noopener">
+                <i>PDF</i>
+                <span>
+                  <small>{d.note ? `Brochure · ${d.note}` : 'Brochure'}</small>
+                  <strong>{d.label}</strong>
+                </span>
+                <Icon name="download" class="dl" />
+              </a>
+            ))
+          }
+        </div>
+        <div class="ask" data-reveal>
+          <p>{p.more ?? `Vous voulez en savoir plus sur ${p.name} ?`}</p>
+          <a class="btn btn--primary" href="/contact/" data-magnetic>Contactez-nous <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  {
+    p.gallery && (
+      <section class="section" style="padding-top:0">
+        <div class="container">
+          {p.galleryTitle && (
+            <p class="eyebrow" data-reveal>
+              {p.galleryTitle}
+            </p>
+          )}
+          <div class:list={['gallery', { 'gallery--dark': p.galleryDark }]}>
+            {p.gallery.map((g, i) => (
+              <figure class="gallery__item" data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+                <div class="gallery__media">
+                  <img src={g.src} alt={g.caption ?? p.name} loading="lazy" />
+                </div>
+                {g.caption && (
+                  <figcaption>
+                    <b>{String(i + 1).padStart(2, '0')}</b> {g.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    siblings.length > 0 && (
+      <section class="section" style="padding-top:0">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-reveal>
+                Dans la même famille
+              </p>
+              <h2 class="h2" data-split>
+                {category.title}
+              </h2>
+            </div>
+            <a class="link-arrow" href={`/nos-produits/#${category.id}`} data-reveal>
+              Toute la famille <Icon name="arrow" />
+            </a>
+          </div>
+          <div class="products products--3">
+            {siblings.map((s, i) => (
+              <ProductCard product={s} delay={i * 0.08} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CTA />
+</Base>

@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { ARTICLES, frDate, type Article } from '../data/news';
+
+// Articles keep their current WordPress addresses, at the site's root (/<slug>/).
+export function getStaticPaths() {
+  return ARTICLES.map((article, i) => ({ params: { article: article.slug }, props: { article, prev: ARTICLES[i + 1], next: ARTICLES[i - 1] } }));
+}
+const { article: a, prev, next } = Astro.props as { article: Article; prev?: Article; next?: Article };
+---
+
+<Base title={a.title} description={a.text[0] ?? a.title} image={a.image}>
+  <PageHero eyebrow={`${frDate(a.date)} · Articles`} crumbs={[{ label: 'Actualités', href: '/actualites/' }, { label: 'Article' }]}>
+    <Fragment slot="title">{a.title}</Fragment>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <article class="prose" data-reveal>
+        <figure class="prose__media"><img src={a.image} alt="" /></figure>
+        {a.text.map((t) => <p>{t}</p>)}
+        {
+          a.link && (
+            <p>
+              <a class="btn btn--primary" href={a.link.href} target="_blank" rel="noopener">
+                <Icon name="download" /> {a.link.label}
+              </a>
+            </p>
+          )
+        }
+      </article>
+      <nav class="article-nav" aria-label="Articles">
+        {
+          prev ? (
+            <a href={`/${prev.slug}/`}>
+              <small>← Article précédent</small>
+              {prev.title}
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a href={`/${next.slug}/`}>
+              <small>Article suivant →</small>
+              {next.title}
+            </a>
+          )
+        }
+      </nav>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

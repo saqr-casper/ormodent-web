@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { CONTACT } from '../data/site';
+---
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta" data-reveal>
+      <div class="cta__grid">
+        <div>
+          <p class="eyebrow">Vous avez des questions ?</p>
+          <h2 class="h2" data-split>Notre équipe est à <span class="serif">votre disposition</span></h2>
+          <p class="muted" style="margin-top:20px;max-width:520px">
+            Pour répondre à toutes vos questions concernant les produits, les événements et les formations.
+          </p>
+          <div class="btn-row" style="margin-top:32px">
+            <a class="btn btn--primary" href="/contact/" data-magnetic>Contactez-nous <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href="/nos-produits/">Nos produits</a>
+          </div>
+        </div>
+        <div class="cta__contact">
+          <a href={CONTACT.telHref}><span><small>Téléphone</small><strong>{CONTACT.tel}</strong></span><Icon name="phone" /></a>
+          <a href={CONTACT.gsmHref}><span><small>GSM</small><strong>{CONTACT.gsm}</strong></span><Icon name="phone" /></a>
+          <a href={`mailto:${CONTACT.email}`}><span><small>E-mail</small><strong>{CONTACT.email}</strong></span><Icon name="mail" /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

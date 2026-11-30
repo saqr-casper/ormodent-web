@@ -1,0 +1,82 @@
+---
+import Icon from './Icon.astro';
+import { CONTACT, NAV, PRODUCT_NAV } from '../data/site';
+
+// Pages live at /societe/, /nos-produits/… (dev may serve them without the slash): compare bare paths.
+const bare = (p: string) => p.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const path = bare(Astro.url.pathname);
+const isCurrent = (href: string) => {
+  const h = bare(href);
+  if (h === '/') return path === '/' || path === '/index';
+  // Product pages sit under /produits/, the overview at /nos-produits/.
+  if (h === '/nos-produits') return path === h || path.startsWith('/produits/');
+  if (h === '/actualites') return path === h || path.startsWith(h + '/');
+  return path === h || path.startsWith(h + '/');
+};
+---
+
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a class="brand" href="/" aria-label="Ormodent Maroc, accueil">
+      <img class="logo-on-dark" src="/img/brand/logo-light-notag.svg" alt="Ormodent" width="317" height="68" />
+      <img class="logo-on-light" src="/img/brand/logo-dark-notag.svg" alt="Ormodent" width="317" height="68" />
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      {
+        NAV.map((item) =>
+          item.children ? (
+            <div class="nav__item">
+              <a class="nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+                <Icon name="chevron" />
+              </a>
+              <div class="mega">
+                {item.children.map((c) => (
+                  <a href={c.href}>
+                    <strong>{c.label}</strong>
+                    <span>{c.note}</span>
+                  </a>
+                ))}
+                <a class="mega__all" href={item.href}>
+                  <span>
+                    <strong>Toute la gamme Ormco</strong>
+                    <span>Brackets, tubes, bagues, arcs, dispositifs, collage et produits divers</span>
+                  </span>
+                  <i class="mega__go" aria-hidden="true"><Icon name="arrow" /></i>
+                </a>
+              </div>
+            </div>
+          ) : (
+            <a class="nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ),
+        )
+      }
+    </nav>
+
+    <div class="header__cta">
+      <a class="btn btn--ghost btn--sm header__tel" href={CONTACT.telHref}><Icon name="phone" /> 05 37 71 71 97</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Basculer entre le thème clair et sombre">
+        <Icon name="moon" class="moon" />
+        <Icon name="sun" class="sun" />
+      </button>
+      <a class="btn btn--primary btn--sm" href="/contact/" data-magnetic>Contact</a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" aria-label="Menu mobile">
+  <a href="/">Accueil</a>
+  <a href="/societe/">Qui sommes-nous</a>
+  <a href="/nos-produits/">Produits</a>
+  <div class="sub">
+    {PRODUCT_NAV.map((c) => <a href={c.href}>{c.label}</a>)}
+  </div>
+  <a href="/events/">Events</a>
+  <a href="/actualites/">Actualités</a>
+  <a href="/contact/">Contact</a>
+  <a class="btn btn--primary" href={CONTACT.telHref}><Icon name="phone" /> 05 37 71 71 97</a>
+</nav>

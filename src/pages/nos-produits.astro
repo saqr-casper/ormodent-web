@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { CATEGORIES, FEATURED, PRODUCTS_INTRO, bySlug } from '../data/products';
+---
+
+<Base title="Produits" description="Les gammes Ormco distribuées par Ormodent Maroc : brackets Damon, tubes molaires, bagues, arcs et fils, dispositifs intra et extra-oraux, collage et scellement.">
+  <PageHero eyebrow="Nos produits" crumbs={[{ label: 'Produits' }]}>
+    <Fragment slot="title">Découvrez nos gammes <span class="serif">de produits</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">{PRODUCTS_INTRO}</p>
+    <nav class="brand-switch" aria-label="Familles de produits" data-reveal style="--d:.3s">
+      {CATEGORIES.map((c) => <a href={`#${c.id}`}>{c.title}</a>)}
+    </nav>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal>Nos produits phares</p>
+          <h2 class="h2" data-split>Damon Ultima™, Damon Clear 2, <span class="serif">VectorTAS</span></h2>
+        </div>
+      </div>
+      <div class="products products--3">
+        {FEATURED.map((product, i) => <ProductCard product={product} delay={i * 0.08} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      {
+        CATEGORIES.map((c, i) => (
+          <div class="brand-row" id={c.id}>
+            <div class="brand-row__name" data-reveal>
+              <p class="eyebrow">
+                <span class="num">{String(i + 1).padStart(2, '0')}</span> Famille
+              </p>
+              <h2 class="h2">{c.title}</h2>
+              <p>{c.groups.map((g) => g.title).filter(Boolean).join(' · ') || `${new Set(c.groups.flatMap((g) => g.slugs)).size} référence${c.groups[0].slugs.length > 1 ? 's' : ''} Ormco`}</p>
+              <div class="cat-thumb" aria-hidden="true"><img src={c.image} alt="" loading="lazy" /></div>
+            </div>
+            <div>
+              {c.groups.map((g) => (
+                <div class="group">
+                  {g.title && <h3 class="group__title">{g.title}</h3>}
+                  <div class="products products--sm">
+                    {g.slugs.map((s, k) => (
+                      <ProductCard product={bySlug(s)} tag={g.title ?? c.title} delay={(k % 3) * 0.06} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <CTA />
+</Base>

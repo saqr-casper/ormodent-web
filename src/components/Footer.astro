@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import { CONTACT, PRODUCT_NAV, SITE, SOCIAL } from '../data/site';
+const year = new Date().getFullYear();
+const icons = { Facebook: 'facebook', LinkedIn: 'linkedin', Instagram: 'instagram' } as const;
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img class="logo-on-dark" src="/img/brand/logo-light.svg" alt="Ormodent — Au service de l’orthodontie" width="317" height="94" />
+        <img class="logo-on-light" src="/img/brand/logo-dark.svg" alt="Ormodent — Au service de l’orthodontie" width="317" height="94" />
+        <p>Ormodent Maroc, distributeur exclusif de la marque ORMCO au Maroc depuis 1999. Votre partenaire des solutions orthodontiques.</p>
+        <div class="socials">
+          {
+            SOCIAL.map((s) => (
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
+                <Icon name={icons[s.name as keyof typeof icons]} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/">Accueil</a></li>
+          <li><a href="/societe/">Qui sommes-nous</a></li>
+          <li><a href="/nos-produits/">Produits</a></li>
+          <li><a href="/events/">Events</a></li>
+          <li><a href="/actualites/">Actualités</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Produits</h4>
+        <ul>
+          {PRODUCT_NAV.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href={CONTACT.maps} target="_blank" rel="noopener">{CONTACT.street}<br />{CONTACT.district}<br />{CONTACT.zip}</a></li>
+          <li><a href={CONTACT.telHref}>Tél : (+212) {CONTACT.tel}</a></li>
+          <li><a href={CONTACT.gsmHref}>GSM : (+212) {CONTACT.gsm}</a></li>
+          <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+          <li><a href={`mailto:${CONTACT.email2}`}>{CONTACT.email2}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer__giant" aria-hidden="true">Ormo<span>dent</span></div>
+  <div class="footer__bottom">
+    <div class="container">
+      <span>{SITE.name} © {year}. Tous droits réservés.</span>
+      <span>Distributeur exclusif ORMCO au Maroc depuis 1999</span>
+    </div>
+  </div>
+</footer>

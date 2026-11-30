@@ -1,0 +1,22 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import NewsList from '../../../components/NewsList.astro';
+import CTA from '../../../components/CTA.astro';
+import { ARTICLES } from '../../../data/news';
+---
+
+<Base title="Articles" description="Les actualités d’Ormodent Maroc : plannings des cours Ormco France, programmes des séminaires, newsletters.">
+  <PageHero eyebrow="Articles" crumbs={[{ label: "Actualités", href: "/actualites/" }, { label: "Articles" }]}>
+    <Fragment slot="title">En savoir plus sur <span class="serif">Ormodent Maroc</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">Plannings des cours Ormco France, programmes des séminaires et newsletters Ormco.</p>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <NewsList articles={ARTICLES} />
+    </div>
+  </section>
+
+  <CTA />
+</Base>

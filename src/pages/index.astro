@@ -1,0 +1,401 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CTA from '../components/CTA.astro';
+import { BRANDS as BRAND_NAMES, OFFERS } from '../data/site';
+import { CATEGORIES, FEATURED } from '../data/products';
+import { FACTS, ORMCO, OFFER, PHILOSOPHY, PILLARS } from '../data/about';
+import { EVENTS, isUpcoming } from '../data/events';
+import { ARTICLES, frDate } from '../data/news';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+// The scroll-scrubbed film appears once its frames exist (scripts/make_film.py makes them).
+const hasFilm = existsSync(join(process.cwd(), 'public/media/film/manifest.json'));
+
+const next = EVENTS.filter((e) => isUpcoming(e)).sort((a, b) => a.date.localeCompare(b.date))[0] ?? EVENTS[0];
+const recent = EVENTS.filter((e) => e !== next).slice(0, 3);
+const latest = ARTICLES.slice(0, 3);
+const pillarIcons = ['spark', 'learn', 'handshake'] as const;
+---
+
+<Base>
+  <link slot="head" rel="preload" href="/img/products/shots/damon-ultima.png" as="image" />
+
+  <!-- The pinned 3D stage: hero → anatomy → closing → outro, all on one scroll. -->
+  <section class="stage" data-stage aria-label="Ormodent Maroc">
+    <div class="stage__pin" data-pin>
+      <div class="stage__bg"></div>
+      <div class="stage__grid"></div>
+      <canvas class="stage__canvas" data-canvas aria-hidden="true"></canvas>
+      <img class="stage__fallback" src="/img/products/shots/damon-ultima.png" alt="Bracket autoligaturant Damon Ultima™" />
+      <div class="stage__vignette"></div>
+      <svg class="stage__lines" data-lines aria-hidden="true"></svg>
+
+      <div class="beat beat--hero" data-beat="-1,0.19">
+        <div class="container">
+          <div>
+            <p class="eyebrow">Ormodent Maroc · depuis 1999</p>
+            <h1 class="display">Au service de <span class="serif">l’orthodontie</span></h1>
+            <p class="lead">Ormodent Maroc, distributeur exclusif de la marque ORMCO au Maroc depuis 1999</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="/societe/" data-magnetic>En savoir plus <Icon name="arrow" /></a>
+              <a class="btn btn--ghost" href="/nos-produits/">Nos produits</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="beat beat--title" data-beat="0.24,0.8">
+        <p class="eyebrow" style="justify-content:center">Damon Ultima™ · auto-ligature passive</p>
+        <h2 class="h2">Anatomie d’une <span class="serif">précision</span></h2>
+      </div>
+
+      <div class="callout" data-callout="door" data-side="right" data-at="0.4">
+        <span class="callout__k">01 · Volet</span>
+        <h3>Facile à ouvrir et à fermer</h3>
+        <p>Un volet qui s’ouvre et se referme facilement pendant toute la durée du traitement.</p>
+      </div>
+      <div class="callout" data-callout="wire" data-side="left" data-at="0.45">
+        <span class="callout__k">02 · Arc</span>
+        <h3>.018 × .0275</h3>
+        <p>L’arc rectangulaire à bords arrondis : contrôle complet de l’angulation et du torque.</p>
+      </div>
+      <div class="callout" data-callout="slot" data-side="right" data-at="0.5">
+        <span class="callout__k">03 · Gorge</span>
+        <h3>En parallélogramme</h3>
+        <p>L’expression complète du torque, sans avoir à augmenter les niveaux de force.</p>
+      </div>
+      <div class="callout" data-callout="wings" data-side="left" data-at="0.55">
+        <span class="callout__k">04 · Ailettes</span>
+        <h3>Entièrement repensées</h3>
+        <p>Pour une rétention optimale des chaînettes, profilées pour moins d’interférences occlusales.</p>
+      </div>
+      <div class="callout" data-callout="base" data-side="right" data-at="0.6">
+        <span class="callout__k">05 · Base</span>
+        <h3>Treillis de calibre 80</h3>
+        <p>Une adhérence optimale tout au long du traitement, et une dépose facile.</p>
+      </div>
+
+      <div class="beat beat--caption" data-beat="0.79,0.9">
+        <p class="eyebrow" style="justify-content:center">Fermeture du volet</p>
+        <p class="h3">Un contrôle des rotations <span class="serif">dès le 1er arc</span></p>
+      </div>
+
+      <div class="beat beat--outro" data-beat="0.9,2">
+        <div class="container">
+          <div>
+            <p class="eyebrow">Depuis 1999 · Rabat</p>
+            <h2 class="h1">Votre partenaire des <span class="serif">solutions orthodontiques</span></h2>
+            <div class="btn-row" style="margin-top:36px">
+              <a class="btn btn--primary" href="/nos-produits/" data-magnetic>Voir les produits <Icon name="arrow" /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage__hint" data-hint data-beat="-1,0.15" aria-hidden="true">
+        <span class="stage__hint-pill">
+          <span class="hint-fine">Glissez pour faire pivoter · Cliquez pour ouvrir</span>
+          <span class="hint-touch">Glissez pour pivoter · Touchez pour ouvrir</span>
+        </span>
+      </div>
+
+      <div class="scroll-cue" data-beat="-1,0.08" aria-hidden="true"><span>Défiler</span><i></i></div>
+      <div class="stage__progress" data-progress></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Nos marques et systèmes">
+    <div class="marquee__track">
+      {
+        [0, 1].map((k) => (
+          <div class="marquee__group" aria-hidden={k === 1 ? 'true' : undefined}>
+            {BRAND_NAMES.map((b) => (
+              <span class="marquee__item">{b}</span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Présentation -->
+  <section class="section" id="presentation">
+    <div class="container">
+      <div class="intro">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">01</span> Qui sommes-nous</p>
+          <h2 class="h2" data-split>Distributeur exclusif de la marque <span class="serif">ORMCO</span> au Maroc</h2>
+        </div>
+        <div class="intro__text">
+          {[ORMCO, OFFER].map((p, i) => <p data-reveal style={`--d:${0.1 + i * 0.1}s`}>{p}</p>)}
+          <div class="btn-row" data-reveal style="--d:.3s">
+            <a class="btn btn--ghost" href="/societe/">En savoir plus <Icon name="arrow" /></a>
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        {
+          FACTS.map((f, i) => (
+            <div class="fact" data-reveal style={`--d:${i * 0.08}s`}>
+              <div class="fact__value">{f.value}</div>
+              <div class="fact__label">{f.label}</div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Produits phares et catégories -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">02</span> Nos produits phares</p>
+          <h2 class="h2" data-split>Découvrez notre gamme <span class="serif">de produits</span></h2>
+        </div>
+        <p data-reveal>
+          Damon Ultima™, Damon Clear 2 et VectorTAS : les systèmes Ormco qui font la différence au fauteuil, pour l’orthodontiste comme pour le patient.
+        </p>
+      </div>
+      <div class="products products--3">
+        {FEATURED.map((product, i) => <ProductCard product={product} delay={i * 0.08} />)}
+      </div>
+
+      <h3 class="sub-head" data-reveal>Nos catégories de produits</h3>
+      <div class="cats">
+        {
+          CATEGORIES.map((c, i) => (
+            <a class="cat" href={`/nos-produits/#${c.id}`} data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+              <span class="cat__media">
+                <img src={c.image} alt="" loading="lazy" />
+              </span>
+              <span class="cat__body">
+                <strong>{c.title}</strong>
+                <small>{c.groups.reduce((n, g) => n + g.slugs.length, 0)} produits</small>
+              </span>
+              <Icon name="arrow" class="cat__go" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    hasFilm && (
+      <>
+        <div class="reel-fade reel-fade--in" aria-hidden="true" />
+        <section class="reel" data-film="/media/film" data-curve="0:0,0.2:0.17,0.27:0.31,0.5:0.47,0.68:0.62,1:1" aria-label="Le bracket Damon, en mouvement">
+          <div class="reel__pin">
+            <canvas class="reel__canvas" data-film-canvas aria-hidden="true" />
+            <img class="reel__poster" src="/media/film/poster.jpg" alt="" aria-hidden="true" />
+            <div class="reel__shade" />
+
+            <div class="reel__head" data-beat="-1,0.16">
+              <p class="eyebrow">Ormodent Maroc · en mouvement</p>
+              <h2 class="h2">
+                Your Practice. <span class="serif">Our Priority.</span>
+              </h2>
+            </div>
+
+            <div class="reel__spec reel__spec--bl" data-beat="0.02,0.18">
+              <small><b>01</b> Matériau</small>
+              <strong>Acier 17-4</strong>
+              <span>Solidité et durabilité pendant tout le traitement</span>
+            </div>
+            <div class="reel__spec reel__spec--br" data-beat="0.05,0.18">
+              <small><b>02</b> Gorge</small>
+              <strong>4 parois solides</strong>
+              <span>Contrôle du torque et des rotations</span>
+            </div>
+
+            <div class="reel__spec reel__spec--l" data-beat="0.31,0.47">
+              <small><b>03</b> Arc</small>
+              <strong>.014 × .0275</strong>
+              <span>Contrôle des rotations dès le 1er arc</span>
+            </div>
+            <div class="reel__spec reel__spec--r" data-beat="0.34,0.47">
+              <small><b>04</b> Finition</small>
+              <strong>.018 × .0275</strong>
+              <span>Angulation et torque complets</span>
+            </div>
+
+            <div class="reel__spec reel__spec--l" data-beat="0.49,0.64">
+              <small><b>05</b> Volet</small>
+              <strong>Auto-ligature passive</strong>
+              <span>Facile à ouvrir, facile à fermer</span>
+            </div>
+            <div class="reel__spec reel__spec--r" data-beat="0.52,0.64">
+              <small><b>06</b> Base</small>
+              <strong>Treillis calibre 80</strong>
+              <span>Adhérence optimale, dépose facile</span>
+            </div>
+
+            <div class="reel__end" data-beat="0.7,2">
+              <p class="eyebrow">Depuis 1999 · Rabat</p>
+              <h2 class="h2">
+                Le Système <span class="serif">Damon</span>
+              </h2>
+              <div class="btn-row">
+                <a class="btn btn--primary" href="/produits/damon-ultima/" data-magnetic>
+                  Découvrir Damon Ultima™ <Icon name="arrow" />
+                </a>
+                <a class="btn btn--ghost" href="/contact/">Nous contacter</a>
+              </div>
+            </div>
+
+            <div class="reel__rail" aria-hidden="true"><i data-rail /></div>
+            <div class="reel__loading" aria-hidden="true"><i data-loading /></div>
+          </div>
+        </section>
+        <div class="reel-fade reel-fade--out" aria-hidden="true" />
+      </>
+    )
+  }
+
+  <!-- Ce que fait Ormodent -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">03</span> Notre engagement</p>
+          <h2 class="h2" data-split>Votre pratique est <span class="serif">notre priorité</span></h2>
+        </div>
+        <p data-reveal>{PHILOSOPHY}</p>
+      </div>
+      <div class="pillars">
+        {
+          PILLARS.map((e, i) => (
+            <div class="card" data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="card__num">0{i + 1}</span>
+              <div class="card__icon">
+                <Icon name={pillarIcons[i]} />
+              </div>
+              <h3>{e.title}</h3>
+              <p>{e.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Formations et séminaires -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">04</span> Formations et séminaires</p>
+          <h2 class="h2" data-split>Au cœur de la <span class="serif">communauté orthodontique</span></h2>
+        </div>
+        <a class="link-arrow" href="/events/" data-reveal>Tous les événements <Icon name="arrow" /></a>
+      </div>
+      <article class="news" data-reveal>
+        <div class="news__media news__media--photo"><img src={next.image} alt={next.title} loading="lazy" /></div>
+        <div class="news__body">
+          <div class="news__meta">
+            {isUpcoming(next) && <span class="chip chip--live">À venir</span>}
+            <span class="chip"><Icon name="calendar" /> {next.when}</span>
+            <span class="chip"><Icon name="pin" /> {next.place}</span>
+          </div>
+          <h3 class="h3">{next.title}</h3>
+          {next.text.map((t) => <p class="muted" style="margin-top:14px">{t}</p>)}
+          <div class="btn-row" style="margin-top:28px">
+            <a class="btn btn--primary btn--sm" href="/contact/" data-magnetic>S’inscrire <Icon name="arrow" /></a>
+            {next.brochure && <a class="btn btn--ghost btn--sm" href={next.brochure.href} target="_blank" rel="noopener"><Icon name="download" /> Brochure</a>}
+          </div>
+          {next.note && <p class="note">{next.note}</p>}
+        </div>
+      </article>
+      <div class="events-row" style="margin-top:18px">
+        {
+          recent.map((e, i) => (
+            <a class="ev" href={`/events/#${e.id}`} data-reveal style={`--d:${i * 0.08}s`}>
+              <span class="ev__media"><img src={e.image} alt="" loading="lazy" /></span>
+              <span class="ev__body">
+                <small>{e.kind} · {e.when.replace(/^(les|le|du) /i, '')}</small>
+                <strong>{e.title}</strong>
+                <span>{e.place}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Offres du moment -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <p class="eyebrow" data-reveal><span class="num">05</span> En ce moment</p>
+      <div class="offers">
+        {
+          OFFERS.map((o, i) => (
+            <article class="offer" data-reveal style={`--d:${i * 0.1}s`}>
+              <div class="offer__media"><img src={o.image} alt={o.title} loading="lazy" /></div>
+              <div class="offer__body">
+                <small>{o.kicker}</small>
+                <h3 class="h3">{o.title}</h3>
+                <p>{o.text}</p>
+                {o.points.length > 0 && (
+                  <ul class="tags">
+                    {o.points.map((pt) => (
+                      <li>{pt}</li>
+                    ))}
+                  </ul>
+                )}
+                {o.note && <p class="note">{o.note}</p>}
+                <a class="link-arrow" href="/contact/">
+                  {o.cta} <Icon name="arrow" />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Actualités -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">06</span> Actualités</p>
+          <h2 class="h2" data-split>Les cours et séminaires <span class="serif">Ormco</span></h2>
+        </div>
+        <a class="link-arrow" href="/actualites/" data-reveal>Toutes les actualités <Icon name="arrow" /></a>
+      </div>
+      <div class="posts">
+        {
+          latest.map((p, i) => (
+            <article class="post" data-reveal style={`--d:${i * 0.08}s`}>
+              <div class="post__num">{p.date.slice(0, 4)}</div>
+              <h3>{p.title}</h3>
+              <p>{p.text[0]}</p>
+              <small class="post__date">{frDate(p.date)}</small>
+              <a class="link-arrow" href={`/${p.slug}/`}>
+                Lire la suite <Icon name="arrow" />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+
+  <script>
+    import { mountBracketStage } from '../scripts/bracket-scene';
+    import { mountFilm } from '../scripts/film-scroll';
+    const stage = document.querySelector<HTMLElement>('[data-stage]');
+    if (stage) mountBracketStage(stage);
+    const film = document.querySelector<HTMLElement>('[data-film]');
+    if (film) mountFilm(film);
+  </script>
+</Base>

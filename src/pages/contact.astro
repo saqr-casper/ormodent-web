@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT, SOCIAL } from '../data/site';
+const icons = { Facebook: 'facebook', LinkedIn: 'linkedin', Instagram: 'instagram' } as const;
+const mapQuery = encodeURIComponent('43 Avenue Assanaoubar, Hay Riad, Rabat, Maroc');
+---
+
+<Base title="Contact" description="Contactez Ormodent Maroc : N°43, Avenue Assanaoubar, Secteur 21 – Bloc 03, Hay Riad, 10100 Rabat. Tél : (+212) 05 37 71 71 97 / 59 · ormodent.ma@gmail.com">
+  <PageHero eyebrow="Contactez-nous" crumbs={[{ label: 'Contact' }]}>
+    <Fragment slot="title">Nous sommes à <span class="serif">votre écoute</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">
+      Notre équipe se tient à votre disposition pour répondre à toute question concernant nos produits, nos événements et nos formations.
+    </p>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container contact">
+      <form class="form" data-mailto={CONTACT.email} data-reveal novalidate>
+        <div class="form__grid">
+          <div class="field">
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="societe">Cabinet</label>
+            <input id="societe" name="societe" autocomplete="organization" />
+          </div>
+          <div class="field field--full">
+            <label for="email">E-mail *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field field--full">
+            <label for="sujet">Sujet</label>
+            <input id="sujet" name="sujet" placeholder="Produit, formation, commande…" />
+          </div>
+          <div class="field field--full">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+        </div>
+        <button class="btn btn--primary" type="submit" data-magnetic>Envoyez votre message <Icon name="arrow" /></button>
+        <p class="form__note" data-sent hidden>Votre messagerie s’ouvre avec le message prêt à envoyer.</p>
+      </form>
+
+      <div class="info">
+        <a class="info__item" href={CONTACT.maps} target="_blank" rel="noopener" data-reveal>
+          <Icon name="pin" />
+          <span><small>Adresse</small>{CONTACT.street}<br />{CONTACT.district}<br />{CONTACT.zip}</span>
+        </a>
+        <div class="info__item" data-reveal style="--d:.06s">
+          <Icon name="phone" />
+          <span>
+            <small>Appelez-nous</small>
+            <a href={CONTACT.telHref}>(+212) {CONTACT.tel}</a><br />
+            <a href={CONTACT.gsmHref}>(+212) {CONTACT.gsm}</a>
+          </span>
+        </div>
+        <div class="info__item" data-reveal style="--d:.12s">
+          <Icon name="mail" />
+          <span>
+            <small>E-mail</small>
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br />
+            <a href={`mailto:${CONTACT.email2}`}>{CONTACT.email2}</a>
+          </span>
+        </div>
+        <p class="muted" data-reveal style="--d:.18s">Merci d’avoir choisi les produits Ormco pour votre cabinet et vos patients.</p>
+        <div class="socials" data-reveal style="--d:.24s">
+          {
+            SOCIAL.map((s) => (
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
+                <Icon name={icons[s.name as keyof typeof icons]} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Localisation</p>
+      <div class="map" data-reveal>
+        <iframe
+          title="Ormodent Maroc sur la carte, Hay Riad, Rabat"
+          src={`https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { CONTACT } from '../data/site';
+import { EVENTS, EVENTS_INTRO, isUpcoming } from '../data/events';
+
+const upcoming = EVENTS.filter((e) => isUpcoming(e)).sort((a, b) => a.date.localeCompare(b.date));
+const past = EVENTS.filter((e) => !isUpcoming(e));
+---
+
+<Base title="Events" description="Formations, séminaires et congrès Ormco au Maroc : Système Damon, Damon Ultima, VectorTAS, Spark Aligners. Les rendez-vous d’Ormodent Maroc.">
+  <PageHero eyebrow="Events" crumbs={[{ label: 'Events' }]}>
+    <Fragment slot="title">Formations et <span class="serif">séminaires</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">{EVENTS_INTRO}</p>
+  </PageHero>
+
+  {
+    upcoming.length > 0 && (
+      <section class="section" style="padding-top:0">
+        <div class="container">
+          <p class="eyebrow" data-reveal>
+            <span class="num">01</span> Prochainement
+          </p>
+          {upcoming.map((e) => (
+            <article class="news" id={e.id} data-reveal style="margin-top:22px">
+              <div class="news__media news__media--photo">
+                <img src={e.image} alt={e.title} loading="lazy" />
+              </div>
+              <div class="news__body">
+                <div class="news__meta">
+                  <span class="chip chip--live">À venir</span>
+                  <span class="chip">
+                    <Icon name="calendar" /> {e.when}
+                  </span>
+                  <span class="chip">
+                    <Icon name="pin" /> {e.place}
+                  </span>
+                </div>
+                <h2 class="h3">{e.title}</h2>
+                {e.text.map((t) => (
+                  <p class="muted" style="margin-top:14px">
+                    {t}
+                  </p>
+                ))}
+                <div class="btn-row" style="margin-top:28px">
+                  <a class="btn btn--primary btn--sm" href={CONTACT.telHref} data-magnetic>
+                    <Icon name="phone" /> 05.37.71.71.97
+                  </a>
+                  <a class="btn btn--ghost btn--sm" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(e.title)}`}>
+                    <Icon name="mail" /> {CONTACT.email}
+                  </a>
+                  {e.brochure && (
+                    <a class="btn btn--ghost btn--sm" href={e.brochure.href} target="_blank" rel="noopener">
+                      <Icon name="download" /> {e.brochure.label}
+                    </a>
+                  )}
+                </div>
+                {e.note && <p class="note">{e.note}</p>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">{upcoming.length ? '02' : '01'}</span> Retour en images</p>
+          <h2 class="h2" data-split>Les rendez-vous <span class="serif">précédents</span></h2>
+        </div>
+        <p data-reveal>Formations sur le Système Damon, congrès de la MOS, journées de l’Oriental : Ormodent Maroc aux côtés des orthodontistes, partout au Maroc.</p>
+      </div>
+      <div class="timeline events-tl" data-timeline>
+        <div class="timeline__fill"></div>
+        {
+          past.map((e) => (
+            <div class="tl" id={e.id}>
+              <div class="tl__year">{e.date.slice(0, 4)}</div>
+              <div class="evt">
+                <div class="evt__media">
+                  <img src={e.image} alt={e.title} loading="lazy" />
+                </div>
+                <div class="evt__body">
+                  <div class="news__meta" style="margin-bottom:14px">
+                    <span class="chip">{e.kind}</span>
+                    <span class="chip">
+                      <Icon name="calendar" /> {e.when}
+                    </span>
+                    <span class="chip">
+                      <Icon name="pin" /> {e.place}
+                    </span>
+                  </div>
+                  <h3>{e.title}</h3>
+                  {e.text.map((t) => (
+                    <p>{t}</p>
+                  ))}
+                  {e.note && <p class="note">{e.note}</p>}
+                  {e.contact && <p class="note">Contact : {e.contact}</p>}
+                  {e.brochure && (
+                    <a class="link-arrow" href={e.brochure.href} target="_blank" rel="noopener">
+                      {e.brochure.label} <Icon name="download" />
+                    </a>
+                  )}
+                  {e.gallery && (
+                    <div class="evt__gallery">
+                      {e.gallery.map((g) => (
+                        <img src={g} alt="" loading="lazy" />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>
